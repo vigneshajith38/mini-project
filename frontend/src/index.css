@@ -1,0 +1,103 @@
+@import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500;1,6..72,600&family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,400;1,600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-cream-50: #FDFBF7;
+  --color-cream-100: #F8F5EE;
+  --color-cream-200: #EFE9DC;
+  --color-cream-300: #E3DAC6;
+  --color-cream-400: #CFC2A7;
+
+  --color-forest-50: #F0F7F4;
+  --color-forest-100: #DBEFE5;
+  --color-forest-200: #B8DFCB;
+  --color-forest-600: #2D6A4F;
+  --color-forest-700: #1F523C;
+  --color-forest-800: #1B4332;
+  --color-forest-900: #0F291E;
+  --color-forest-950: #081812;
+
+  --color-terracotta-50: #FAF0EC;
+  --color-terracotta-100: #F5DDD4;
+  --color-terracotta-200: #ECC0B0;
+  --color-terracotta-500: #D96B43;
+  --color-terracotta-600: #C85A32;
+  --color-terracotta-700: #A74523;
+
+  --color-amberGold-400: #E9C46A;
+  --color-amberGold-500: #D4A373;
+  --color-amberGold-600: #BA8855;
+
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-editorial: "Newsreader", "Playfair Display", Georgia, serif;
+  --font-sans: "Outfit", system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  font-family: 'Outfit', sans-serif;
+  background-color: #FDFBF7;
+  color: #1A1A1A;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Micro-animations */
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(1deg);
+  }
+}
+
+@keyframes floatReverse {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(8px) rotate(-1deg);
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(200, 90, 50, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 20px 4px rgba(200, 90, 50, 0.15);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+.animate-float-reverse {
+  animation: floatReverse 7s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 3s ease-in-out infinite;
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #F8F5EE;
+}
+::-webkit-scrollbar-thumb {
+  background: #CFC2A7;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #A74523;
+}

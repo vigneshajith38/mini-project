@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YUMMORA — Complete Project Review &amp; Technical Guide</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 16mm 15mm 18mm 15mm;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      color: #1f2937;
+      background: #ffffff;
+      line-height: 1.55;
+      font-size: 10.5pt;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 24px 28px;
+    }
+    .doc-header {
+      background: #FDFBF7;
+      border: 1px solid #E5DFD3;
+      border-left: 6px solid #1B4332;
+      border-radius: 10px;
+      padding: 18px 22px;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      color: #1B4332;
+      font-size: 20pt;
+      margin: 0 0 8px 0;
+      letter-spacing: -0.3px;
+    }
+    .subtitle {
+      margin: 3px 0;
+      color: #4B5563;
+      font-size: 10pt;
+    }
+    h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      color: #1B4332;
+      font-size: 14pt;
+      border-bottom: 2px solid #E5DFD3;
+      padding-bottom: 4px;
+      margin-top: 22px;
+      margin-bottom: 10px;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+    h3 {
+      color: #C85A32;
+      font-size: 11.2pt;
+      margin-top: 14px;
+      margin-bottom: 6px;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+    p {
+      margin: 6px 0 10px 0;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #E5E7EB;
+      margin: 16px 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 14px 0;
+      font-size: 9.5pt;
+    }
+    tr {
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+    th {
+      background: #1B4332;
+      color: #FDFBF7;
+      text-align: left;
+      padding: 8px 10px;
+      font-weight: 600;
+    }
+    td {
+      border: 1px solid #E5E7EB;
+      padding: 7px 10px;
+      vertical-align: top;
+    }
+    tr:nth-child(even) td {
+      background: #FAF8F4;
+    }
+    ul, ol {
+      margin: 6px 0 10px 0;
+      padding-left: 20px;
+    }
+    li {
+      margin-bottom: 4px;
+    }
+    li > ul {
+      margin-top: 4px;
+      margin-bottom: 4px;
+    }
+    code {
+      font-family: Consolas, "Courier New", monospace;
+      background: #F3F4F6;
+      color: #111827;
+      padding: 1px 4px;
+      border-radius: 4px;
+      font-size: 9pt;
+    }
+    pre.code-block {
+      background: #111827;
+      color: #F9FAFB;
+      padding: 12px 14px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 8.8pt;
+      line-height: 1.45;
+      margin: 10px 0 14px 0;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+    pre.code-block code {
+      background: transparent;
+      color: inherit;
+      padding: 0;
+      font-size: inherit;
+    }
+    @media print {
+      body {
+        padding: 0;
+        max-width: none;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="doc-header"><h1>YUMMORA — Complete Project Review &amp; Technical Guide</h1><p class="subtitle"><strong>Tagline:</strong> <em>Homemade Happiness, Delivered.</em></p><p class="subtitle"><strong>Project Type:</strong> Full-Stack Nationwide Homemade-Food Marketplace (Customer, Seller &amp; Admin Platforms)</p></div><hr /><h2>1. Project Overview &amp; Problem Statement</h2><h3>The Problem</h3><p>Home cooks and traditional regional food artisans across India create authentic, small-batch delicacies (sun-cured pickles, heritage sweets, stone-ground podis, millet snacks, regional breads), yet they struggle to reach customers outside informal local WhatsApp groups. Meanwhile, commercial food-delivery apps focus on restaurants, charge high commissions, and lack transparent homemade-kitchen trust signals.</p><h3>The Solution — Yummora</h3><p><strong>Yummora</strong> is a full-stack marketplace connecting food lovers across India directly with vetted home kitchens:</p><ul><li><strong>Zero-middleman ordering:</strong> Customers discover dishes on Yummora and place customized orders directly with the home cook via <strong>WhatsApp Click-to-Chat</strong>.</li><li><strong>Trust &amp; compliance first:</strong> Every seller submits <strong>12-digit Aadhaar KYC</strong> (stored masked) and a <strong>14-digit FSSAI Licence/Registration number</strong> (verified against official Indian FoSCoS state codes and numbering rules). A seller&#x27;s storefront and products remain hidden from customers until reviewed and <strong>approved by a Yummora Administrator</strong>.</li></ul><hr /><h2>2. Technology Stack &amp; Tools Used</h2><table><thead><tr><th>Layer</th><th>Technologies &amp; Libraries Used</th><th>Purpose in Yummora</th></tr></thead><tbody><tr><td><strong>Frontend Framework</strong></td><td><strong>React 19</strong> + <strong>TypeScript</strong> + <strong>Vite 8</strong></td><td>Fast single-page application with strict type safety and modular components</td></tr><tr><td><strong>Styling &amp; Design System</strong></td><td><strong>Tailwind CSS 4</strong> + <strong>PostCSS</strong> + <strong>Lucide React</strong></td><td>Editorial warm cream (<code>#FDFBF7</code>), deep forest green (<code>#1B4332</code>), terracotta (<code>#C85A32</code>), Playfair Display + Outfit typography</td></tr><tr><td><strong>Backend Framework</strong></td><td><strong>Python FastAPI</strong> + <strong>Uvicorn</strong></td><td>High-performance async REST API with automatic OpenAPI/Swagger docs (<code>/docs</code>)</td></tr><tr><td><strong>Database &amp; ORM</strong></td><td><strong>SQLAlchemy 2</strong> + <strong>SQLite</strong> (dev) / <strong>PostgreSQL (<code>psycopg2-binary</code>)</strong> + <strong>Alembic</strong></td><td>Relational persistence across 10+ normalized models, ready for PostgreSQL migration</td></tr><tr><td><strong>Validation &amp; Settings</strong></td><td><strong>Pydantic v2</strong> + <strong>Pydantic Settings</strong></td><td>Strict request/response schema validation, computed fields, and <code>.env</code> config</td></tr><tr><td><strong>Authentication &amp; Security</strong></td><td><strong>python-jose</strong> (JWT) + <strong>passlib / bcrypt</strong></td><td>Role-based access control (<code>customer</code>, <code>seller</code>, <code>admin</code>) and bcrypt password hashing</td></tr><tr><td><strong>File Uploads</strong></td><td><strong>python-multipart</strong> + FastAPI <code>StaticFiles</code></td><td>Multipart uploads for product galleries, kitchen walkthroughs, and optional store logos</td></tr><tr><td><strong>HTTP Testing</strong></td><td><strong>httpx</strong></td><td>Automated end-to-end API integration and security testing</td></tr></tbody></table><hr /><h2>3. System Architecture &amp; Database Models</h2><pre class="code-block"><code>React + TypeScript + Vite (Port 5173)
+        │
+        │  REST JSON + Multipart Uploads + JWT Bearer Auth
+        ▼
+FastAPI REST API (/api/v1) (Port 8000)
+  ├── /auth        -&gt; Registration, Login, KYC Pre-check, Seller Onboarding
+  ├── /products    -&gt; Filtering, Clean Badges, Festivals, Batch Drops, Inquiries
+  ├── /sellers     -&gt; Storefronts, Seller Dashboard Profile &amp; Analytics
+  ├── /search      -&gt; Natural-Language Intent Parser &amp; Smart Gift Box Pairing
+  ├── /features    -&gt; Batch Notify, Taste of Home, Festivals, Group Orders
+  ├── /uploads     -&gt; Product Images &amp; Store Logos (/uploads/* static serving)
+  ├── /reviews     -&gt; Moderated Customer Reviews
+  ├── /wishlist    -&gt; Saved Favourites
+  ├── /reports     -&gt; Customer Trust &amp; Safety Complaints
+  ├── /locations   -&gt; Indian States, Cities, Pincodes
+  └── /admin       -&gt; Operations Control, Approvals, Moderation &amp; Audit Logs
+        │
+        ▼
+SQLAlchemy ORM ──► SQLite (yummora.db) / PostgreSQL (via DATABASE_URL)</code></pre><h3>Core Database Tables (<code>backend/app/models/</code>)</h3><ol><li><strong><code>User</code> (<code>users</code>)</strong> — Accounts for customers, sellers, and admins (<code>role</code>, <code>hashed_password</code>, <code>is_active</code>).</li><li><strong><code>SellerProfile</code> (<code>sellers</code>)</strong> — Kitchen brand, location hierarchy (<code>state</code>, <code>district</code>, <code>city</code>, <code>locality</code>, <code>pincode</code>), WhatsApp number, masked Aadhaar KYC (<code>aadhaar_number</code>, <code>aadhaar_status</code>), FSSAI fields (<code>fssai_number</code>, <code>fssai_status</code>, <code>fssai_auto_check_summary</code>), <code>approval_status</code>, and walkthrough fields (<code>kitchen_photos</code>, <code>kitchen_video_url</code>, <code>hygiene_pledge_note</code>, <code>native_cuisine_origin</code>).</li><li><strong><code>Category</code> (<code>categories</code>)</strong> — Curated food taxonomy (8 core categories with product counts).</li><li><strong><code>Product</code> (<code>products</code>)</strong> — Pricing, unit, images, ingredients, allergens, dietary type (<code>VEG</code>, <code>NON_VEG</code>, <code>VEGAN</code>, <code>JAIN</code>), prep time, shelf life, plus <code>batch_ready_date</code>, <code>batch_slots_total</code>, <code>batch_slots_remaining</code>, <code>clean_badges</code>, <code>customization_options</code>, and <code>festival_tag</code>.</li><li><strong><code>Review</code> (<code>reviews</code>)</strong> — Customer ratings and comments with moderation status (<code>PENDING</code>, <code>APPROVED</code>, <code>REJECTED</code>).</li><li><strong><code>Wishlist</code> (<code>wishlists</code>)</strong> — Saved customer favourites.</li><li><strong><code>Report</code> (<code>reports</code>)</strong> — Customer complaints on food safety, fraud, sellers, or listings (<code>OPEN</code>, <code>RESOLVED</code>, <code>DISMISSED</code>).</li><li><strong><code>AuditLog</code> (<code>audit_logs</code>)</strong> — Immutable trail of admin actions (seller approvals, FSSAI reviews, suspensions, report resolutions).</li><li><strong><code>AnalyticsEvent</code> (<code>analytics_events</code>)</strong> — Product view, storefront visit, and WhatsApp inquiry tracking.</li><li><strong><code>BatchDropAlert</code>, <code>GroupOrder</code>, <code>GroupOrderItem</code> (<code>unique_features.py</code>)</strong> — Batch alert signups and multi-participant neighborhood group order pools.</li></ol><hr /><h2>4. Complete Feature Inventory</h2><h3>A. Customer Marketplace</h3><ul><li><strong>Editorial Homepage (<code>Hero.tsx</code>, <code>ExploreByCraving.tsx</code>, <code>FoodAcrossIndia.tsx</code>):</strong> Regional food discovery across Indian states, craving shortcuts, and trending/hidden gems sections with clean empty states when no approved kitchens exist yet.</li><li><strong>Natural-Language Smart Search (<code>search.py</code>):</strong> Understands queries like <em>&quot;Kerala snacks under 200&quot;</em>, <em>&quot;Pure veg thepla&quot;</em>, or <em>&quot;Non-veg biryani under 500&quot;</em> by extracting budget, dietary preference, cuisine, origin state, destination city, and occasion—without depending on paid external LLM API keys.</li><li><strong>Multi-Dimensional Filtering (<code>ExploreFilters.tsx</code>):</strong> Filter by Category, Dietary Preference, Max Budget, Origin State, Cuisine, Pan-India Shipping, Clean-Ingredient Badges, Festival Tags, and Scheduled Batch Drops.</li><li><strong>Product Details Page (<code>ProductDetailsPage.tsx</code>):</strong> Image gallery, pantry ingredients, allergen advisories, storage instructions, prep time, shelf life, wishlist button, share button, and direct WhatsApp ordering.</li><li><strong>Seller Storefront (<code>SellerStorefront.tsx</code>):</strong> Kitchen story, verified FSSAI &amp; approval disclosures, service radius, pan-India shipping indicator, dish menu, and report button.</li><li><strong>Customer Accounts, Wishlist &amp; Safety Reporting (<code>AuthModal.tsx</code>, <code>WishlistModal.tsx</code>, <code>ReportModal.tsx</code>):</strong> JWT login/registration, persistent saved items, and food-safety/listing complaint reporting.</li></ul><h3>B. Seller Platform &amp; Onboarding</h3><ul><li><strong>Dedicated Seller Onboarding Page (<code>SellerRegisterPage.tsx</code>):</strong><ul><li>Collects chef account details, kitchen location, WhatsApp number, optional <strong>Store / Kitchen Logo</strong> upload, <strong>12-digit Aadhaar ID</strong>, and <strong>14-digit FSSAI Licence/Registration number</strong>.</li><li><strong>Live Automatic KYC &amp; FSSAI Check (<code>kyc_verification.py</code>):</strong></li><li>Validates 12-digit Aadhaar format + Verhoeff checksum and stores only a masked format (<code>XXXX-XXXX-1234</code>).</li><li>Validates 14-digit FSSAI structure (prefix <code>1</code> Licence / <code>2</code> Home Registration, official FoSCoS 2-digit State/UT codes <code>00</code>–<code>37</code>, issue year <code>11</code>–<code>26</code>, non-zero serial) and checks that the FSSAI state code matches the selected kitchen state.</li><li>Blocks duplicate FSSAI numbers across kitchens.</li><li>All new sellers enter <strong><code>PENDING</code> Admin Approval</strong> status automatically.</li></ul></li><li><strong>Seller Dashboard (<code>SellerDashboard.tsx</code>):</strong><ul><li><strong>Overview &amp; Analytics:</strong> Total views, storefront visits, WhatsApp order inquiries, and approval status banner.</li><li><strong>Product Management &amp; Photo Uploads:</strong> Upload multiple product photos directly from device (<code>POST /api/v1/uploads/image</code>), choose the cover image, and configure ingredients, allergens, prep time, shelf life, clean badges, batch drops, festival tags, and customization options.</li><li><strong>Store Profile &amp; FSSAI Status:</strong> Upload store logo/banner, edit location/story, and configure <strong>Behind the Kitchen</strong> walkthrough media.</li></ul></li></ul><h3>C. Admin Operations &amp; Trust Portal (<code>AdminDashboard.tsx</code>)</h3><p>Protected by JWT role verification (<code>get_current_admin</code> returning <code>401</code>/<code>403</code> for non-admins) and accessible via <code>/?view=admin-login</code>:</p><ol><li><strong>Overview KPIs:</strong> Real-time counts of users, pending sellers, FSSAI reviews, active products, complaints, views, and WhatsApp inquiries.</li><li><strong>Sellers &amp; Approval Queue:</strong> Inspect store logo, registered person&#x27;s full name (<code>owner_name</code>), masked Aadhaar KYC, FSSAI status, and <strong>Approve</strong> or <strong>Reject</strong> applications. Only approved sellers become visible to customers.</li><li><strong>FSSAI Review Queue:</strong> Inspect 14-digit numbers, state-code summaries, and update FSSAI verification status.</li><li><strong>Product &amp; Review Moderation:</strong> Activate/suspend listings, feature products on the homepage, and approve/reject customer reviews.</li><li><strong>Complaints &amp; Safety Reports:</strong> Review customer complaints and record resolution or dismissal notes.</li><li><strong>Categories &amp; Users:</strong> Create/safely delete categories (blocked if active products depend on them) and suspend/reactivate user accounts.</li><li><strong>Audit Trail:</strong> Timestamped ledger of every sensitive admin action.</li></ol><h3>D. 8 Unique Differentiating Features</h3><ol><li><strong>Live Batch Drops &amp; &quot;Notify Me&quot;:</strong> Home cooks publish limited batch schedules (date, total/remaining slots, batch note), and customers register for next-batch alerts (<code>POST /api/v1/features/batch-notify/{slug}</code>).</li><li><strong>&quot;Taste of Home&quot; Relocation Matcher:</strong> Users living away from home select their <strong>Origin State</strong> and <strong>Current City</strong> (<code>GET /api/v1/features/taste-of-home</code>) to find both local community cooks in their city and native kitchens back home shipping Pan-India.</li><li><strong>Pre-WhatsApp Dish Personalization:</strong> Clickable customization pills (<em>Less Spicy</em>, <em>No Onion / No Garlic (Jain)</em>, <em>Jaggery Instead of Sugar</em>, <em>Gift Wrap</em>) automatically injected into the WhatsApp order message.</li><li><strong>Clean-Ingredient &amp; Cooking-Method Badges:</strong> Structured tags (<em>Cold-Pressed Oil</em>, <em>Zero Preservatives</em>, <em>Zero Refined Sugar</em>, <em>Stone-Ground</em>, <em>Sun-Dried</em>, <em>Clay-Pot Cooked</em>, <em>Pure A2 Ghee</em>) shown on cards and filterable in Explore.</li><li><strong>&quot;Behind the Kitchen&quot; &amp; Hygiene Walkthrough:</strong> Sellers upload up to 3 kitchen prep/packaging photos, a hygiene pledge, and a short walkthrough video link displayed on their storefront.</li><li><strong>Regional Festival Pre-Orders:</strong> Seasonal festival tags (<em>Onam</em>, <em>Diwali</em>, <em>Pongal</em>, <em>Durga Puja</em>, <em>Christmas</em>, <em>Bihu</em>, <em>Holi</em>) with dedicated homepage and filter views.</li><li><strong>Apartment / Hostel Group Orders (<code>GroupOrderModal.tsx</code>):</strong> Customers start a shared order pool from a kitchen, copy the <code>/?group=YUM-XXXXX</code> link for neighbors/hostel mates to add dishes, and send one combined WhatsApp order to split shipping costs.</li><li><strong>AI Smart Gift Box &amp; Dietary Pairing:</strong> Smart Search (<code>/api/v1/search/smart</code>) suggests a 2–3 item complementary pairing (<code>suggested_gift_box</code>) grounded strictly in real approved database products.</li></ol><hr /><h2>5. Step-by-Step Walkthrough for Your Project Review / Live Demo</h2><p>Follow these steps during your review to demonstrate every part of the application working end-to-end:</p><h3>Step 1: Show the Clean Customer Marketplace</h3><ol><li>Open <strong>http://localhost:5173/</strong>.</li><li>Point out that no unapproved/dummy stores appear publicly—only approved kitchens are visible to shoppers.</li></ol><h3>Step 2: Seller Onboarding &amp; Automatic FSSAI Verification</h3><ol><li>Click <strong>Become a Seller</strong> in the top navigation bar (or open <code>http://localhost:5173/?view=seller-register</code>).</li><li>Fill in Chef Account Credentials (e.g., Full Name, Email, Mobile, Password) and Home Kitchen Storefront details (e.g., State: <strong>Kerala</strong>, City: <strong>Kochi</strong>), optionally upload a <strong>Store Logo</strong>.</li><li>Enter a <strong>12-digit Aadhaar ID</strong> (e.g., <code>2345 6789 0123</code>) and click <strong>Check Aadhaar</strong> → shows masked <code>XXXX-XXXX-0123</code>.</li><li>Enter a <strong>14-digit FSSAI Number</strong> matching the selected state (e.g., <code>21324000001234</code> where <code>2</code> = Home Registration, <code>13</code> = Kerala, <code>24</code> = 2024) and click <strong>Verify FSSAI</strong> → automatically validates and displays the <strong>Registered Licence Holder Name</strong>, <strong>Type</strong>, <strong>State Jurisdiction</strong>, and <strong>Issue Year</strong>.<ul><li><em>(Tip for review: try changing the State dropdown to Tamil Nadu while keeping <code>213...</code> to demonstrate the live State Mismatch protection!)</em></li></ul></li><li>Click <strong>Submit Seller Application</strong>. You are logged into the <strong>Seller Dashboard</strong> with status <strong>Pending Yummora Admin Approval</strong>.</li></ol><h3>Step 3: Seller Uploads Product Photos &amp; Unique Metadata</h3><ol><li>While in the <strong>Seller Dashboard</strong>, open <strong>Store Profile &amp; Story</strong>:<ul><li>Set <strong>Native Cuisine Origin</strong> (e.g., <code>Kerala</code>), add a <strong>Kitchen Hygiene &amp; Packaging Pledge</strong>, upload <strong>Kitchen Photos</strong>, and click <strong>Save Store Profile</strong>.</li></ul></li><li>Open <strong>Add New Product</strong>:<ul><li>Fill dish name, price, category, ingredients, and allergens.</li><li>Click the upload box to upload real <strong>Product Photos</strong> from your computer and choose the Cover image.</li><li>Select <strong>Clean-Ingredient Badges</strong> (<em>Cold-Pressed Oil</em>, <em>Zero Preservatives</em>), <strong>Personalization Options</strong> (<em>Less Spicy</em>, <em>Gift Wrap</em>), a <strong>Festival Tag</strong> (<em>Onam</em>), and a <strong>Batch Drop Schedule</strong>.</li><li>Click <strong>Publish Product</strong>.</li></ul></li><li>Verify in an incognito tab (or after logging out) that this new kitchen and dish are <strong>not yet public</strong> because Admin has not approved them.</li></ol><h3>Step 4: Admin Review &amp; Approval</h3><ol><li>Open <strong>http://localhost:5173/?view=admin-login</strong> and sign in with your Administrator account (<code>admin@yummora.in</code>).</li><li>Go to the <strong>Sellers</strong> tab:<ul><li>Show the <strong>Person&#x27;s Name</strong>, <strong>Store Logo</strong>, <strong>Masked Aadhaar KYC</strong>, <strong>FSSAI Auto-Verified Status</strong>, and <strong>Approval Status (<code>PENDING</code>)</strong>.</li></ul></li><li>Click <strong>Approve</strong> on the seller row.</li><li>Open the <strong>Audit Trail</strong> tab to show the timestamped admin approval record logged automatically.</li></ol><h3>Step 5: Customer Discovery, Personalization, WhatsApp &amp; Group Order</h3><ol><li>Return to the public marketplace (<strong>http://localhost:5173/</strong>) and refresh.</li><li>Show that the approved store, uploaded product photos, clean badges, and festival/batch drop tags are now live.</li><li>Demonstrate:<ul><li><strong>Natural-Language Search</strong> (e.g., <em>&quot;kerala snacks under 300&quot;</em>) → shows extracted AI intent and <strong>AI Smart Gift Box Pairing</strong> (when 2+ matching items exist).</li><li><strong>Taste of Home Matcher</strong> → select Origin State + Destination City to match kitchens.</li><li><strong>Product Details Page</strong> → toggle <strong>Personalization Options</strong>, test <strong>Notify Me</strong> on a Batch Drop, and click <strong>Chat &amp; Order on WhatsApp</strong> to inspect the auto-generated message.</li><li><strong>Split Shipping Group Order</strong> → click <strong>Start Apartment / Hostel Group Order</strong>, add a friend&#x27;s dish, and copy the <code>/?group=YUM-...</code> link.</li></ul></li></ol><hr /><h2>6. Key Engineering Decisions &amp; What I Built</h2><ol><li><strong>Strict Storefront Gating:</strong> Public endpoints (<code>/sellers</code>, <code>/sellers/{slug}</code>, <code>/sellers/{slug}/products</code>, <code>/products</code>, <code>/products/{slug}</code>, <code>/categories</code>, <code>/locations/*</code>, <code>/search/smart</code>) enforce <code>approval_status == &quot;APPROVED&quot;</code> on the backend so unapproved kitchens cannot bypass moderation via URL manipulation.</li><li><strong>Honest &amp; Privacy-Preserving KYC:</strong> Aadhaar numbers are validated with the Verhoeff algorithm and immediately masked (<code>XXXX-XXXX-1234</code>); internal KYC metadata is stripped from public seller schemas (<code>SellerPublicOut</code>). Because FoSCoS has no free open public API for personal photos, Yummora performs transparent 14-digit FoSCoS structural and state-code verification paired with manual Admin approval.</li><li><strong>Resilient AI Search Fallback:</strong> Natural-language search parses intents deterministically using regex/keyword rules and multi-signal scoring, ensuring zero downtime and zero reliance on paid third-party AI API keys.</li><li><strong>Deployment Readiness:</strong> Configured environment-driven CORS (<code>BACKEND_CORS_ORIGINS</code>), <code>VITE_API_URL</code>, <code>Procfile</code>, <code>init_db.py --clean</code> (production DB initializer with zero dummy data), and PostgreSQL compatibility via <code>DATABASE_URL</code>.</li></ol><hr /><h2>7. Running the Project Locally</h2><h3>Backend (FastAPI)</h3><pre class="code-block"><code>cd backend
+# Initialize clean database (Admin + Categories only, no dummy sellers/products)
+venv\Scripts\python.exe init_db.py --clean
+
+# Start API server on port 8000
+venv\Scripts\python.exe -m uvicorn app.main:app --host 0.0.0.0 --port 8000</code></pre><ul><li>API Docs (Swagger UI): http://localhost:8000/docs</li><li>Health Check: http://localhost:8000/health</li></ul><h3>Frontend (React + Vite)</h3><pre class="code-block"><code>cd frontend
+npm install
+npm run dev -- --host 0.0.0.0 --port 5173</code></pre><ul><li>Web App: http://localhost:5173/</li><li>Production Build Check: <code>npm run build</code></li></ul>
+</body>
+</html>
